@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Poll 2026 – Revisión del Cuestionario</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B3E;
+    --blue: #1A3A6B;
+    --accent: #E8923A;
+    --gold: #F2C94C;
+    --teal: #2A9D8F;
+    --muted: #8897B3;
+    --white: #FFFFFF;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(232,146,58,0.25);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--navy); color:var(--white); min-height:100vh; overflow-x:hidden; }
+  body::before { content:''; position:fixed; inset:0; background: radial-gradient(ellipse 80% 60% at 10% 20%,rgba(26,58,107,.6) 0%,transparent 60%), radial-gradient(ellipse 60% 40% at 90% 80%,rgba(42,157,143,.15) 0%,transparent 50%), linear-gradient(160deg,#0D1B3E 0%,#0a1530 100%); z-index:0; pointer-events:none; }
+  body::after { content:''; position:fixed; inset:0; background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px); background-size:60px 60px; z-index:0; pointer-events:none; }
+  .wrapper { position:relative; z-index:1; }
+
+  header { padding:2.5rem 4rem 1.75rem; border-bottom:1px solid var(--border); display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+  .brand { display:flex; align-items:center; gap:1rem; }
+  .brand-dot { width:12px; height:12px; background:var(--accent); border-radius:50%; box-shadow:0 0 16px var(--accent); flex-shrink:0; }
+  .brand-text { font-family:'Fraunces',serif; font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+  .brand-title { font-family:'Fraunces',serif; font-size:1.5rem; font-weight:600; color:var(--white); line-height:1.2; }
+  .header-badge { background:linear-gradient(135deg,var(--accent),#c97830); color:white; font-size:.7rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; padding:.4rem 1rem; border-radius:2rem; }
+
+  nav { padding:1.25rem 4rem; display:flex; gap:.4rem; flex-wrap:wrap; border-bottom:1px solid var(--border); }
+  .nav-btn { background:transparent; border:1px solid rgba(255,255,255,.1); color:var(--muted); font-family:'DM Sans',sans-serif; font-size:.76rem; font-weight:500; padding:.45rem 1rem; border-radius:2rem; cursor:pointer; transition:all .2s; white-space:nowrap; }
+  .nav-btn:hover { border-color:var(--accent); color:var(--white); background:rgba(232,146,58,.08); }
+  .nav-btn.active { background:var(--accent); border-color:var(--accent); color:white; box-shadow:0 4px 16px rgba(232,146,58,.3); }
+
+  main { padding:3rem 4rem; max-width:1200px; }
+  .section { display:none; animation:fadeUp .4s ease; }
+  .section.active { display:block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-header { margin-bottom:2.5rem; }
+  .section-tag { font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:.5rem; }
+  .section-title { font-family:'Fraunces',serif; font-size:2.2rem; font-weight:600; line-height:1.2; color:var(--white); }
+  .section-sub { margin-top:.75rem; color:var(--muted); font-size:.92rem; max-width:680px; line-height:1.6; }
+
+  .card { background:var(--card-bg); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:1.5rem 1.75rem; transition:border-color .2s,transform .2s; }
+  .card:hover { border-color:rgba(232,146,58,.3); transform:translateY(-2px); }
+  .card-title { font-family:'Fraunces',serif; font-size:1rem; font-weight:600; color:var(--accent); margin-bottom:.75rem; }
+
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+  @media(max-width:800px) {
+    .grid-2,.phase-grid { grid-template-columns:1fr!important; }
+    header,nav,main { padding-left:1.25rem; padding-right:1.25rem; }
+    .section-title { font-size:1.7rem; }
+    .pipe-wrap { flex-direction:column; }
+    .pipe-box { border-radius:8px!important; }
+    .pipe-box+.pipe-box::before,.pipe-box+.pipe-box::after { display:none; }
+    .flow-wrap { gap:.3rem; }
+    .flow-box { min-width:80px; font-size:.72rem; }
+    .stats-grid { grid-template-columns:repeat(2,1fr)!important; }
+  }
+
+  .obj-list { display:flex; flex-direction:column; gap:.65rem; }
+  .obj-item { display:flex; align-items:flex-start; gap:1rem; background:var(--card-bg); border:1px solid rgba(255,255,255,.06); border-radius:10px; padding:.9rem 1.25rem; transition:all .2s; }
+  .obj-item:hover { border-color:rgba(42,157,143,.4); background:rgba(42,157,143,.06); }
+  .obj-num { font-family:'Fraunces',serif; font-size:1.3rem; font-weight:800; color:var(--teal); opacity:.7; min-width:1.8rem; line-height:1; padding-top:.1rem; }
+  .obj-text { font-size:.88rem; line-height:1.6; color:rgba(255,255,255,.85); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.5rem; }
+  .chip { background:rgba(232,146,58,.12); border:1px solid rgba(232,146,58,.3); color:var(--accent); font-size:.73rem; font-weight:600; letter-spacing:.08em; padding:.32rem .8rem; border-radius:2rem; }
+
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-bottom:1.75rem; }
+  .stat-card { background:linear-gradient(135deg,rgba(232,146,58,.1),rgba(232,146,58,.04)); border:1px solid rgba(232,146,58,.2); border-radius:12px; padding:1.4rem; text-align:center; }
+  .stat-value { font-family:'Fraunces',serif; font-size:1.9rem; font-weight:800; color:var(--accent); line-height:1; }
+  .stat-label { font-size:.76rem; color:var(--muted); margin-top:.4rem; line-height:1.4; }
+
+  .timeline { display:flex; flex-direction:column; }
+  .timeline-item { display:flex; gap:1.5rem; padding-bottom:1.5rem; }
+  .tl-left { display:flex; flex-direction:column; align-items:center; width:2.5rem; flex-shrink:0; }
+  .tl-dot { width:2.5rem; height:2.5rem; background:var(--blue); border:2px solid var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-size:.8rem; font-weight:600; color:var(--accent); flex-shrink:0; z-index:1; }
+  .tl-line { flex:1; width:1px; background:linear-gradient(to bottom,rgba(232,146,58,.4),rgba(232,146,58,.05)); margin-top:2px; }
+  .tl-content { flex:1; padding-top:.35rem; padding-bottom:.5rem; }
+  .tl-title { font-weight:600; color:var(--white); font-size:.93rem; margin-bottom:.35rem; }
+  .tl-desc { font-size:.84rem; color:var(--muted); line-height:1.6; }
+
+  .phase-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
+  .phase-card { border-radius:12px; padding:1.4rem; border:1px solid; }
+  .phase-card.pre { background:rgba(42,157,143,.08); border-color:rgba(42,157,143,.3); }
+  .phase-card.during { background:rgba(232,146,58,.08); border-color:rgba(232,146,58,.3); }
+  .phase-card.post { background:rgba(138,108,200,.08); border-color:rgba(138,108,200,.3); }
+  .phase-label { font-size:.7rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700; margin-bottom:.9rem; padding-bottom:.65rem; border-bottom:1px solid rgba(255,255,255,.08); }
+  .phase-card.pre .phase-label { color:var(--teal); }
+  .phase-card.during .phase-label { color:var(--accent); }
+  .phase-card.post .phase-label { color:#9b8fcb; }
+  .phase-items { display:flex; flex-direction:column; gap:.45rem; }
+  .phase-item { font-size:.82rem; color:rgba(255,255,255,.8); line-height:1.5; display:flex; gap:.5rem; }
+  .phase-item::before { content:'→'; flex-shrink:0; opacity:.4; font-size:.75rem; margin-top:.1rem; }
+  .phase-item.warn { color:#ff8a95; }
+  .phase-item.warn::before { opacity:.7; color:#ff8a95; }
+
+  .checklist { display:flex; flex-direction:column; gap:.45rem; }
+  .check-item { display:flex; align-items:flex-start; gap:.85rem; padding:.8rem 1rem; background:var(--card-bg); border:1px solid rgba(255,255,255,.06); border-radius:8px; cursor:pointer; transition:all .2s; user-select:none; }
+  .check-item:hover { border-color:rgba(42,157,143,.3); }
+  .check-item.done { background:rgba(42,157,143,.07); border-color:rgba(42,157,143,.25); }
+  .check-box { width:1.15rem; height:1.15rem; border:2px solid rgba(255,255,255,.2); border-radius:4px; flex-shrink:0; margin-top:.1rem; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+  .check-item.done .check-box { background:var(--teal); border-color:var(--teal); }
+  .check-box::after { content:'✓'; font-size:.68rem; color:white; display:none; }
+  .check-item.done .check-box::after { display:block; }
+  .check-text { font-size:.85rem; line-height:1.5; color:rgba(255,255,255,.85); }
+  .check-item.done .check-text { color:rgba(255,255,255,.45); text-decoration:line-through; }
+
+  .alert { background:rgba(232,146,58,.1); border:1px solid rgba(232,146,58,.4); border-left:4px solid var(--accent); border-radius:8px; padding:.95rem 1.2rem; font-size:.87rem; line-height:1.6; color:rgba(255,255,255,.9); margin:1rem 0; display:flex; gap:.75rem; align-items:flex-start; }
+  .alert-icon { font-size:1.1rem; flex-shrink:0; margin-top:.1rem; }
+
+  .error-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; }
+  .error-card { background:rgba(220,53,69,.06); border:1px solid rgba(220,53,69,.2); border-radius:10px; padding:1.2rem; }
+  .error-title { font-size:.78rem; font-weight:600; color:#ff8a95; margin-bottom:.45rem; text-transform:uppercase; letter-spacing:.08em; }
+  .error-desc { font-size:.84rem; color:rgba(255,255,255,.7); line-height:1.55; }
+
+  table { width:100%; border-collapse:collapse; font-size:.87rem; }
+  th { text-align:left; padding:.7rem 1rem; background:rgba(255,255,255,.05); color:var(--muted); font-size:.73rem; letter-spacing:.1em; text-transform:uppercase; border-bottom:1px solid rgba(255,255,255,.08); }
+  td { padding:.82rem 1rem; border-bottom:1px solid rgba(255,255,255,.05); color:rgba(255,255,255,.85); line-height:1.5; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(255,255,255,.02); }
+  .badge { display:inline-block; font-size:.68rem; font-weight:600; padding:.2rem .6rem; border-radius:4px; letter-spacing:.05em; }
+  .badge-ok { background:rgba(42,157,143,.2); color:var(--teal); }
+  .badge-warn { background:rgba(232,146,58,.2); color:var(--accent); }
+  .badge-err { background:rgba(220,53,69,.2); color:#ff8a95; }
+
+  .flow-wrap { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; margin:1.25rem 0; }
+  .flow-box { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:.65rem .9rem; font-size:.77rem; text-align:center; line-height:1.4; flex:1; min-width:90px; color:rgba(255,255,255,.85); transition:background .2s; }
+  .flow-box:hover { background:rgba(232,146,58,.1); border-color:rgba(232,146,58,.3); }
+  .flow-box.hl { background:rgba(232,146,58,.12); border-color:rgba(232,146,58,.4); color:var(--white); }
+  .flow-arrow { color:var(--accent); font-size:1rem; flex-shrink:0; }
+
+  .pipe-wrap { display:flex; align-items:stretch; gap:0; margin:1.25rem 0; flex-wrap:nowrap; }
+  .pipe-box { flex:1; min-width:120px; position:relative; background:var(--card-bg); border:1px solid rgba(255,255,255,.08); padding:1.1rem 1rem 1.1rem 1.4rem; }
+  .pipe-box:first-child { border-radius:10px 0 0 10px; }
+  .pipe-box:last-child { border-radius:0 10px 10px 0; }
+  .pipe-box+.pipe-box::before { content:''; position:absolute; left:-1px; top:50%; transform:translateY(-50%); width:0; height:0; border-top:13px solid transparent; border-bottom:13px solid transparent; border-left:13px solid var(--navy); z-index:2; }
+  .pipe-box+.pipe-box::after { content:''; position:absolute; left:0; top:50%; transform:translateY(-50%); width:0; height:0; border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:11px solid rgba(255,255,255,.08); z-index:1; }
+  .pipe-num { font-family:'Fraunces',serif; font-size:1.4rem; font-weight:800; color:var(--accent); opacity:.4; line-height:1; margin-bottom:.25rem; }
+  .pipe-title { font-size:.8rem; font-weight:600; color:var(--white); margin-bottom:.2rem; }
+  .pipe-sub { font-size:.72rem; color:var(--muted); line-height:1.4; }
+
+  .attempts-wrap { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:1rem; }
+  @media(max-width:700px) { .attempts-wrap { grid-template-columns:1fr; } }
+  .attempts-box { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:8px; padding:1rem; }
+  .attempts-title { font-size:.73rem; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; font-weight:600; margin-bottom:.7rem; }
+  .attempt-row { display:flex; align-items:center; gap:.6rem; margin-bottom:.45rem; }
+  .attempt-icon { font-size:.9rem; width:1.4rem; text-align:center; flex-shrink:0; }
+  .attempt-label { font-size:.8rem; color:rgba(255,255,255,.7); flex:1; }
+  .attempt-tag { font-size:.7rem; font-weight:600; padding:.16rem .5rem; border-radius:4px; flex-shrink:0; }
+  .tag-green { background:rgba(42,157,143,.2); color:var(--teal); }
+  .tag-red { background:rgba(220,53,69,.2); color:#ff8a95; }
+  .tag-gray { background:rgba(255,255,255,.08); color:var(--muted); }
+  .attempt-stat { margin-top:.85rem; padding-top:.65rem; border-top:1px solid rgba(255,255,255,.07); font-size:.8rem; color:rgba(255,255,255,.55); }
+  .attempt-stat strong { color:var(--accent); font-size:.95rem; }
+
+  .banner { background:linear-gradient(135deg,rgba(232,146,58,.15),rgba(242,201,76,.08)); border:1px solid rgba(242,201,76,.3); border-radius:12px; padding:1.75rem; text-align:center; margin:1.5rem 0; }
+  .banner-text { font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600; color:var(--gold); line-height:1.5; }
+
+  .dashboard-mock { background:#1a2540; border:1px solid rgba(255,255,255,.1); border-radius:10px; overflow:hidden; margin:1rem 0; font-size:.8rem; }
+  .dash-header { background:#0f1a30; padding:.6rem 1rem; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.07); }
+  .dash-ht { font-size:.76rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+  .dash-status { background:rgba(42,157,143,.2); color:var(--teal); font-size:.68rem; padding:.2rem .6rem; border-radius:4px; font-weight:600; }
+  .dash-grid { display:grid; grid-template-columns:repeat(4,1fr); }
+  .dash-cell { padding:.85rem 1rem; border-right:1px solid rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.05); }
+  .dash-cell:last-child { border-right:none; }
+  .dash-metric { font-family:'Fraunces',serif; font-size:1.45rem; font-weight:600; color:var(--white); line-height:1; }
+  .dash-dlabel { font-size:.67rem; color:var(--muted); margin-top:.25rem; text-transform:uppercase; letter-spacing:.07em; }
+  .dash-sub { font-size:.7rem; color:var(--teal); margin-top:.12rem; }
+  .dash-table { width:100%; border-collapse:collapse; }
+  .dash-table th { background:#0f1a30; padding:.45rem .8rem; font-size:.67rem; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; text-align:left; border-bottom:1px solid rgba(255,255,255,.07); font-weight:500; }
+  .dash-table td { padding:.5rem .8rem; font-size:.76rem; color:rgba(255,255,255,.8); border-bottom:1px solid rgba(255,255,255,.04); }
+  .dash-table tr:last-child td { border-bottom:none; }
+
+  .format-table { background:#1a2540; border:1px solid rgba(255,255,255,.1); border-radius:10px; overflow:hidden; margin:1rem 0; overflow-x:auto; }
+  .format-header { background:#0f1a30; padding:.5rem 1rem; font-size:.68rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; border-bottom:1px solid rgba(255,255,255,.07); }
+  .fmt-row { display:grid; grid-template-columns:1.2fr 2fr 1fr 1fr 1.5fr 1.2fr; min-width:600px; }
+  .fmt-th { background:rgba(255,255,255,.04); padding:.45rem .7rem; font-size:.67rem; color:var(--muted); font-weight:600; letter-spacing:.06em; text-transform:uppercase; border-right:1px solid rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.07); }
+  .fmt-td { padding:.5rem .7rem; font-size:.75rem; color:rgba(255,255,255,.75); border-right:1px solid rgba(255,255,255,.04); border-bottom:1px solid rgba(255,255,255,.04); }
+  .fmt-td.ex { color:rgba(255,255,255,.4); font-style:italic; }
+
+  /* Q&A */
+  .qa-input-wrap { background:var(--card-bg); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:1.5rem; margin-bottom:1.5rem; }
+  .qa-label { font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:.75rem; }
+  .qa-name-row { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; margin-bottom:.75rem; }
+  @media(max-width:600px) { .qa-name-row { grid-template-columns:1fr; } }
+  .qa-input, .qa-textarea, .qa-select { width:100%; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:.7rem 1rem; font-family:'DM Sans',sans-serif; font-size:.87rem; color:var(--white); outline:none; transition:border-color .2s; resize:vertical; }
+  .qa-input::placeholder,.qa-textarea::placeholder { color:var(--muted); }
+  .qa-input:focus,.qa-textarea:focus,.qa-select:focus { border-color:rgba(232,146,58,.5); }
+  .qa-textarea { min-height:90px; }
+  .qa-select { appearance:none; cursor:pointer; }
+  .qa-select option { background:#1a2540; }
+  .qa-row { margin-bottom:.75rem; }
+  .qa-submit { background:linear-gradient(135deg,var(--accent),#c97830); color:white; border:none; border-radius:8px; padding:.72rem 1.7rem; font-family:'DM Sans',sans-serif; font-size:.86rem; font-weight:600; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:.5rem; }
+  .qa-submit:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(232,146,58,.35); }
+  .qa-submit:active { transform:translateY(0); }
+
+  .q-list { display:flex; flex-direction:column; gap:.75rem; }
+  .q-card { background:var(--card-bg); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:1.1rem 1.25rem; transition:border-color .2s; }
+  .q-card:hover { border-color:rgba(255,255,255,.14); }
+  .q-card.answered { border-color:rgba(42,157,143,.3); background:rgba(42,157,143,.04); }
+  .q-meta { display:flex; align-items:center; gap:.7rem; margin-bottom:.5rem; flex-wrap:wrap; }
+  .q-author { font-size:.75rem; font-weight:600; color:var(--accent); }
+  .q-topic { font-size:.68rem; padding:.16rem .52rem; border-radius:4px; background:rgba(255,255,255,.07); color:var(--muted); }
+  .q-time { font-size:.68rem; color:rgba(255,255,255,.28); margin-left:auto; }
+  .q-text { font-size:.88rem; color:rgba(255,255,255,.85); line-height:1.6; margin-bottom:.5rem; }
+  .q-answer { background:rgba(42,157,143,.08); border-left:3px solid var(--teal); border-radius:0 6px 6px 0; padding:.6rem .85rem; font-size:.83rem; color:rgba(255,255,255,.75); line-height:1.5; margin-top:.5rem; }
+  .q-answer-label { font-size:.67rem; color:var(--teal); font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin-bottom:.22rem; }
+  .q-status { font-size:.68rem; font-weight:600; padding:.16rem .5rem; border-radius:4px; }
+  .q-status.open { background:rgba(242,201,76,.15); color:var(--gold); }
+  .q-status.answered { background:rgba(42,157,143,.2); color:var(--teal); }
+  .q-actions { display:flex; gap:.5rem; margin-top:.6rem; flex-wrap:wrap; }
+  .q-btn { background:transparent; border:1px solid rgba(255,255,255,.1); color:var(--muted); font-family:'DM Sans',sans-serif; font-size:.72rem; padding:.28rem .7rem; border-radius:6px; cursor:pointer; transition:all .2s; }
+  .q-btn:hover { border-color:rgba(255,255,255,.25); color:var(--white); }
+  .q-btn.answer-btn { border-color:rgba(42,157,143,.3); color:var(--teal); }
+  .q-btn.answer-btn:hover { background:rgba(42,157,143,.1); }
+  .q-btn.upvote { border-color:rgba(232,146,58,.25); color:var(--accent); }
+  .q-btn.upvote:hover { background:rgba(232,146,58,.1); }
+  .answer-form { margin-top:.75rem; display:none; }
+  .answer-form.open { display:block; }
+  .empty-state { text-align:center; padding:3rem 1rem; color:var(--muted); font-size:.9rem; }
+  .empty-icon { font-size:2.5rem; margin-bottom:.75rem; opacity:.4; }
+  .qa-tabs { display:flex; gap:.5rem; margin-bottom:1.25rem; }
+  .qa-tab { background:transparent; border:1px solid rgba(255,255,255,.1); color:var(--muted); font-family:'DM Sans',sans-serif; font-size:.77rem; padding:.38rem .95rem; border-radius:2rem; cursor:pointer; transition:all .2s; }
+  .qa-tab.active { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.2); color:var(--white); }
+
+  footer { border-top:1px solid var(--border); padding:1.5rem 4rem; display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:.76rem; flex-wrap:wrap; gap:.5rem; margin-top:2rem; }
+  @media(max-width:800px) { footer { padding-left:1.25rem; padding-right:1.25rem; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<header>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div>
+      <div class="brand-text">Gallup World Poll 2026 · LATAM</div>
+      <div class="brand-title">Sesiones de Repaso – Parte 2</div>
+    </div>
+  </div>
+  <div class="header-badge">Revisión del Cuestionario</div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('objetivos',this)">Objetivos</button>
+  <button class="nav-btn" onclick="showSection('expectativas',this)">Expectativas</button>
+  <button class="nav-btn" onclick="showSection('calidad',this)">Control de Calidad</button>
+  <button class="nav-btn" onclick="showSection('mejores',this)">Mejores Prácticas</button>
+  <button class="nav-btn" onclick="showSection('cuestionario',this)">Cuestionario</button>
+  <button class="nav-btn" onclick="showSection('errores',this)">Errores Comunes</button>
+  <button class="nav-btn" onclick="showSection('muestra',this)">Muestra</button>
+  <button class="nav-btn" onclick="showSection('tecnicos',this)">Técnicos</button>
+  <button class="nav-btn" onclick="showSection('checklist',this)">Checklist</button>
+  <button class="nav-btn" onclick="showSection('preguntas',this)">❓ Preguntas</button>
+</nav>
+
+<main>
+
+<!-- OBJETIVOS -->
+<section id="objetivos" class="section active">
+  <div class="section-header">
+    <div class="section-tag">Módulo 01</div>
+    <h1 class="section-title">Objetivos de las Sesiones de Repaso</h1>
+    <p class="section-sub">Repaso completo de metodología, cuestionario, muestra y estándares de calidad para el World Poll 2026 en LATAM.</p>
+  </div>
+  <div class="obj-list">
+    <div class="obj-item"><div class="obj-num">01</div><div class="obj-text">Aclarar expectativas de cada una de las fases del proyecto.</div></div>
+    <div class="obj-item"><div class="obj-num">02</div><div class="obj-text">Repasar aspectos claves de la metodología y señalar diferencias en comparación con otros estudios.</div></div>
+    <div class="obj-item"><div class="obj-num">03</div><div class="obj-text">Identificar y evitar errores comunes en la implementación de la metodología.</div></div>
+    <div class="obj-item"><div class="obj-num">04</div><div class="obj-text">Compartir experiencia de acciones implementadas para garantizar el cumplimiento de la metodología.</div></div>
+    <div class="obj-item"><div class="obj-num">05</div><div class="obj-text">Repasar aspectos claves del cuestionario y los materiales que deben utilizarse en los entrenamientos.</div></div>
+    <div class="obj-item"><div class="obj-num">06</div><div class="obj-text">Recordar los pasos a seguir en el proceso de revisión de muestra y solicitud de reemplazos.</div></div>
+    <div class="obj-item"><div class="obj-num">07</div><div class="obj-text">Estándares de calidad y herramientas disponibles para su cumplimiento.</div></div>
+    <div class="obj-item"><div class="obj-num">08</div><div class="obj-text">Compartir experiencias y aclarar dudas.</div></div>
+  </div>
+  <div class="chips">
+    <span class="chip">Metodología</span><span class="chip">Entrenamientos</span><span class="chip">Comunicación</span>
+    <span class="chip">Revisión del Cuestionario</span><span class="chip">Muestra</span><span class="chip">Estándares de Calidad</span>
+  </div>
+</section>
+
+<!-- EXPECTATIVAS -->
+<section id="expectativas" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 02</div>
+    <h1 class="section-title">Expectativas de Calidad</h1>
+    <p class="section-sub">Parámetros clave del trabajo de campo por país.</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-value">1,000–2,000</div><div class="stat-label">Entrevistas por país (10 por PSU/SSU)</div></div>
+    <div class="stat-card"><div class="stat-value">6–10</div><div class="stat-label">Máx. semanas de campo</div></div>
+    <div class="stat-card"><div class="stat-value">30–50</div><div class="stat-label">Encuestadores por país</div></div>
+    <div class="stat-card"><div class="stat-value">10–100</div><div class="stat-label">Rango de completas por encuestador</div></div>
+    <div class="stat-card"><div class="stat-value">2–3</div><div class="stat-label">Días en cada punto muestral</div></div>
+    <div class="stat-card"><div class="stat-value">3 días</div><div class="stat-label">Máx. entrega de data tras cierre de campo</div></div>
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="card-title">Entrega de Data — Requisitos</div>
+    <div class="phase-items" style="margin-top:.25rem;">
+      <div class="phase-item">100% de casos aprobados en STG</div>
+      <div class="phase-item">Change Form completo</div>
+      <div class="phase-item">Administración de la Muestra finalizada</div>
+      <div class="phase-item">Máximo 3 días después de cerrado el campo</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Metodología Obligatoria</div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="tl-left"><div class="tl-dot">1</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Ruta Aleatoria</div><div class="tl-desc">Seguir la ruta definida sin desviaciones arbitrarias.</div></div></div>
+      <div class="timeline-item"><div class="tl-left"><div class="tl-dot">2</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Selección de Hogar</div><div class="tl-desc">Aplicar criterio riguroso de selección aleatoria del hogar.</div></div></div>
+      <div class="timeline-item"><div class="tl-left"><div class="tl-dot">3</div><div class="tl-line"></div></div><div class="tl-content"><div class="tl-title">Selección del Respondiente</div><div class="tl-desc">Usar la metodología estándar de listado de miembros del hogar.</div></div></div>
+      <div class="timeline-item"><div class="tl-left"><div class="tl-dot">4</div></div><div class="tl-content"><div class="tl-title">Revisitas</div><div class="tl-desc">Completar el número de revisitas requeridas antes de codificar como "no contacto".</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROL DE CALIDAD -->
+<section id="calidad" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 03</div>
+    <h1 class="section-title">Control de Calidad</h1>
+    <p class="section-sub">Actividades clave organizadas por fase del proyecto.</p>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card pre">
+      <div class="phase-label">⬤ Previo a Campo</div>
+      <div class="phase-items">
+        <div class="phase-item">Archivo de Muestra y Location file (LAT/LON)</div>
+        <div class="phase-item">Configuración de los dispositivos</div>
+        <div class="phase-item">Revisión del Cuestionario – Presentation Check</div>
+        <div class="phase-item">Asignación de Tareas</div>
+        <div class="phase-item">Confirmar credenciales PM, Supervisor y Encuestador</div>
+        <div class="phase-item">Entrenamiento a Encuestadores</div>
+        <div class="phase-item">EXPECTATIVAS a los encuestadores</div>
+        <div class="phase-item">Programa de Reconocimiento</div>
+        <div class="phase-item">Lista de Chequeo: dispositivo, mapas, direcciones, geo referencias</div>
+      </div>
+    </div>
+    <div class="phase-card during">
+      <div class="phase-label">⬤ Durante Campo</div>
+      <div class="phase-items">
+        <div class="phase-item">Consola de Operaciones — ¡ALERTAS!</div>
+        <div class="phase-item">Métricas de Encuestadores – Dashboard STG</div>
+        <div class="phase-item">Revisión de Audios</div>
+        <div class="phase-item">Data exportada de STG — ¿hacen sentido los resultados?</div>
+        <div class="phase-item">Supervisión de Campo – Encuesta QC</div>
+        <div class="phase-item">APROBACIÓN de encuestas</div>
+      </div>
+    </div>
+    <div class="phase-card post">
+      <div class="phase-label">⬤ Después de Campo</div>
+      <div class="phase-items">
+        <div class="phase-item">Change Request Form</div>
+        <div class="phase-item">Todas las variables bloqueadas en STG</div>
+        <div class="phase-item">Errores en Asignación/Selección de Tareas</div>
+        <div class="phase-item">Codificación de variables _REV</div>
+        <div class="phase-item">Final Sample Final</div>
+        <div class="phase-item">Atentos a las instrucciones de color</div>
+        <div class="phase-item">Vetting Notes</div>
+        <div class="phase-item">Country Registration Form</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div class="card-title">Funcionalidades CLAVE de STG — El Administrador de Proyecto debe conocer:</div>
+    <div class="grid-2" style="margin-top:.5rem;gap:.4rem;">
+      <div class="phase-item">Asignar y Re-asignar Tareas</div>
+      <div class="phase-item">Cancelar / Expirar casos</div>
+      <div class="phase-item">Colocar el estudio en Producción (importante antes de campo)</div>
+      <div class="phase-item">Exportar la base de datos</div>
+      <div class="phase-item">Ordenar/Filtrar variables en la consola de operaciones para QC</div>
+      <div class="phase-item">Analizar casos y duración de cada pantalla del cuestionario</div>
+      <div class="phase-item">Funcionalidades de GPS</div>
+      <div class="phase-item">Cambio de Estado – Individual o en lote</div>
+      <div class="phase-item">Supervisores: completar cuestionario QC con SbjNum o Device Index correcto</div>
+      <div class="phase-item">Manual Operativo y STG de Gallup World Poll</div>
+    </div>
+  </div>
+  <div class="card-title" style="margin-bottom:.75rem;">Gallup Dashboard STG — Ejemplo de Métricas</div>
+  <div class="dashboard-mock">
+    <div class="dash-header">
+      <span class="dash-ht">World Poll 2024 Costa Rica Wave 1</span>
+      <span class="dash-status">Active</span>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-cell"><div class="dash-metric">277</div><div class="dash-dlabel">Responsibles</div><div class="dash-sub">Encuestadores activos</div></div>
+      <div class="dash-cell"><div class="dash-metric">05:06:52</div><div class="dash-dlabel">Survey Length</div><div class="dash-sub">Duración promedio</div></div>
+      <div class="dash-cell"><div class="dash-metric">25/1</div><div class="dash-dlabel">Propensity Rate</div><div class="dash-sub">Face-To-Face SurveyToGo</div></div>
+      <div class="dash-cell"><div class="dash-metric">Active</div><div class="dash-dlabel">Operations</div><div class="dash-sub">Jun 10, 2024</div></div>
+    </div>
+    <table class="dash-table">
+      <thead><tr><th>Responsable</th><th>Completas</th><th>Intentos</th><th>Duración Prom.</th><th>Última Actividad</th></tr></thead>
+      <tbody>
+        <tr><td>Encuestador 01</td><td>27</td><td>4.83</td><td>04:58:12</td><td>Junio 19, 2024</td></tr>
+        <tr><td>Encuestador 02</td><td>21</td><td>5.10</td><td>05:22:04</td><td>Junio 18, 2024</td></tr>
+        <tr><td>Encuestador 03</td><td>18</td><td>4.44</td><td>05:01:33</td><td>Junio 20, 2024</td></tr>
+        <tr><td>Encuestador 04</td><td>34</td><td>4.00</td><td>04:43:17</td><td>Junio 20, 2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- MEJORES PRÁCTICAS -->
+<section id="mejores" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 04</div>
+    <h1 class="section-title">Mejores Prácticas</h1>
+    <p class="section-sub">Recomendaciones para el equipo coordinador y encuestadores, y áreas de oportunidad identificadas.</p>
+  </div>
+  <div class="grid-2" style="margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">Equipo Coordinador</div>
+      <div class="phase-items">
+        <div class="phase-item">Comprometer al equipo con el objetivo e importancia del estudio</div>
+        <div class="phase-item">Relación cercana entre el equipo coordinador y el equipo de campo</div>
+        <div class="phase-item">Compartir expectativas claras de la duración del cuestionario y desafíos de algunas secciones</div>
+        <div class="phase-item">Compartir experiencias y posibles soluciones</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Encuestadores</div>
+      <div class="phase-items">
+        <div class="phase-item">Garantizar lista de miembros del hogar completa y correcta</div>
+        <div class="phase-item">Conocer bien el cuestionario antes de salir a campo</div>
+        <div class="phase-item">Mostrar respeto, amabilidad, seguridad/confianza y empatía</div>
+        <div class="phase-item">Manejar Técnicas de Conversión ante rechazos — especialmente grupos de difícil acceso</div>
+        <div class="phase-item">Comunicar todas las incidencias de campo</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div class="card-title">Áreas de Oportunidad Identificadas en la Data y en Campo</div>
+    <div class="grid-2" style="margin-top:.75rem;gap:1.5rem;">
+      <div>
+        <div style="font-size:.72rem;color:var(--teal);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:.5rem;">Definiciones y Metodología</div>
+        <div class="phase-items">
+          <div class="phase-item">Expectativas al respondiente sobre la duración del cuestionario</div>
+          <div class="phase-item">Homogeneizar definición de estructuras multinivel</div>
+          <div class="phase-item">Listado de miembros del hogar — completitud y exactitud</div>
+          <div class="phase-item">Salto sistemático en zonas rurales — manejo de excepciones con Gallup</div>
+          <div class="phase-item">¿Qué significa "al menos 2 días en el punto muestral"?</div>
+          <div class="phase-item">Selección de hogares y revisitas — <strong style="color:var(--accent)">NUEVA ALERTA EN STG</strong></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.72rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:.5rem;">Administración del Cuestionario</div>
+        <div class="phase-items">
+          <div class="phase-item">Estrategias para evitar alertas por % bajo 3 segundos</div>
+          <div class="phase-item">Sondeos y seguimientos de instrucciones de Gallup</div>
+          <div class="phase-item">Manejo de fatiga del respondiente</div>
+          <div class="phase-item">Lectura de preguntas sensibles: pandillas, tráfico/drogas, inclusión financiera</div>
+          <div class="phase-item">Uso correcto de credenciales</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Intentos por Entrevista Completa</div>
+    <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem;line-height:1.6;">La alerta <em>Attempts per Completed Interview</em> en la Consola de Operaciones está vinculada al uso de códigos de disposición terminales. Promedio WP2023: <strong style="color:var(--accent)">4.85</strong></p>
+    <div class="attempts-wrap">
+      <div class="attempts-box">
+        <div class="attempts-title">Intentos en el Recorrido (PSU)</div>
+        <div class="attempt-row"><span class="attempt-icon">✅</span><span class="attempt-label">Completa</span><span class="attempt-tag tag-green">Final</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🚫</span><span class="attempt-label">Rechazo Fuerte</span><span class="attempt-tag tag-red">Terminal</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🕐</span><span class="attempt-label">No presente periodo campo</span><span class="attempt-tag tag-gray">Revisita</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🔒</span><span class="attempt-label">No Acceso</span><span class="attempt-tag tag-red">Terminal</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🌐</span><span class="attempt-label">Barrera de Idioma</span><span class="attempt-tag tag-red">Terminal</span></div>
+        <div class="attempt-row"><span class="attempt-icon">👤</span><span class="attempt-label">No Miembro elegible</span><span class="attempt-tag tag-red">Terminal</span></div>
+        <div class="attempt-stat">Promedio WP2023: <strong>4.85</strong> intentos por completa</div>
+      </div>
+      <div class="attempts-box">
+        <div class="attempts-title">Intentos en el Hogar (Last HH Attempts)</div>
+        <div class="attempt-row"><span class="attempt-icon">✅</span><span class="attempt-label">Completa en 1er intento</span><span class="attempt-tag tag-green">85–90%</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🏠</span><span class="attempt-label">Nadie en casa → Completa</span><span class="attempt-tag tag-gray">2do</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🕐</span><span class="attempt-label">Disp. otro horario → Completa</span><span class="attempt-tag tag-gray">Revisita</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🔒</span><span class="attempt-label">No Acceso (terminal)</span><span class="attempt-tag tag-red">Terminal</span></div>
+        <div class="attempt-row"><span class="attempt-icon">🏠</span><span class="attempt-label">Nadie → Disp → Rechazo → Nuevo</span><span class="attempt-tag tag-gray">Múltiple</span></div>
+        <div class="attempt-row"><span class="attempt-icon">✅</span><span class="attempt-label">Completa en 3er intento</span><span class="attempt-tag tag-red">&lt; 2%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUESTIONARIO -->
+<section id="cuestionario" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 05</div>
+    <h1 class="section-title">Cuestionario – Presentation Check</h1>
+    <p class="section-sub">El equipo local es responsable de que el cuestionario en pantalla esté correcto antes de salir a campo.</p>
+  </div>
+  <div class="alert">
+    <div class="alert-icon">⚠️</div>
+    <div>No llevar a cabo un proceso de revisión cuidadoso puede dar como resultado datos incorrectos, e incluso el regreso a campo para repetir entrevistas. Gallup realiza la revisión en inglés; el equipo local es responsable en el/los idiomas locales.</div>
+  </div>
+  <div class="card-title" style="margin:1.25rem 0 .65rem;">Flujo de Materiales Disponibles</div>
+  <div class="pipe-wrap">
+    <div class="pipe-box" style="border-radius:10px 0 0 10px;">
+      <div class="pipe-num">1</div>
+      <div class="pipe-title">Cuestionario Final en Inglés</div>
+      <div class="pipe-sub">Word (.docx) — documento base de Gallup</div>
+    </div>
+    <div class="pipe-box">
+      <div class="pipe-num">2</div>
+      <div class="pipe-title">Cuestionario en Idioma Local</div>
+      <div class="pipe-sub">Word (.docx) — traducción del equipo local</div>
+    </div>
+    <div class="pipe-box">
+      <div class="pipe-num">3</div>
+      <div class="pipe-title">Cuestionario en STG</div>
+      <div class="pipe-sub">Programado con la traducción en dispositivos</div>
+    </div>
+    <div class="pipe-box" style="border-radius:0 10px 10px 0;">
+      <div class="pipe-num">4</div>
+      <div class="pipe-title">Usuarios STG</div>
+      <div class="pipe-sub">Credenciales: PM, Supervisor, Encuestador</div>
+    </div>
+  </div>
+  <div class="grid-2" style="gap:1rem;margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">Aspectos Claves a Revisar</div>
+      <div class="phase-items" style="margin-top:.25rem;">
+        <div class="phase-item">Familiarizarse con la funcionalidad <strong style="color:var(--accent)">EMULATOR</strong> en STG</div>
+        <div class="phase-item">Revisar pregunta por pregunta, incluyendo opciones de respuesta</div>
+        <div class="phase-item">Distintos escenarios: edad (menores), género, estatus laboral, región/ciudad</div>
+        <div class="phase-item">Revisar texto, formato y saltos lógicos</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Mejores Prácticas</div>
+      <div class="phase-items" style="margin-top:.25rem;">
+        <div class="phase-item">Múltiples revisiones en distintas sesiones</div>
+        <div class="phase-item">Distintas personas revisando</div>
+        <div class="phase-item">Revisión en Emulator Y en dispositivos físicos</div>
+        <div class="phase-item">Verificar términos locales: "tiempo aire" vs. "recarga o saldo"</div>
+        <div class="phase-item">Comparación con previas mediciones</div>
+        <div class="phase-item">Reportar errores de redacción/traducción</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:1.25rem;">
+    <div class="card-title">Cómo Reportar Observaciones</div>
+    <p style="font-size:.86rem;color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:.75rem;">Usar SIEMPRE el formato <strong style="color:var(--accent)">Questionnaire Feedback STG_COUNTRY</strong>. Nombre del País = nombre del documento. Preferiblemente en inglés.</p>
+    <div class="phase-items">
+      <div class="phase-item">Variable (nombre exacto)</div>
+      <div class="phase-item">Descripción del comentario o problema</div>
+      <div class="phase-item">Pantallazo del error</div>
+    </div>
+  </div>
+  <div class="banner">
+    <div class="banner-text">⚠️ Requerimos confirmación FINAL de que el cuestionario fue revisado y está correcto <em>ANTES</em> de llevar a cabo el Piloto.</div>
+  </div>
+</section>
+
+<!-- ERRORES COMUNES -->
+<section id="errores" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 06</div>
+    <h1 class="section-title">Observaciones y Errores Más Comunes</h1>
+    <p class="section-sub">Casos frecuentes identificados durante la revisión del cuestionario.</p>
+  </div>
+  <div class="error-grid" style="margin-bottom:1.5rem;">
+    <div class="error-card">
+      <div class="error-title">1. Texto Traducido No Aparece</div>
+      <div class="error-desc">El texto de una pregunta en el idioma local no se despliega en pantalla. Verificar en Emulator y en dispositivos físicos.</div>
+    </div>
+    <div class="error-card">
+      <div class="error-title">2. Formato de Notas Incorrecto</div>
+      <div class="error-desc">Las notas del encuestador aparecen con formato erróneo — por ejemplo, etiquetas HTML sin renderizar como &lt;b&gt;Nota:&lt;/b&gt;.</div>
+    </div>
+    <div class="error-card">
+      <div class="error-title">3. Opciones No Traducidas</div>
+      <div class="error-desc">Opciones de respuesta que permanecen en inglés. Verificar cada listado de opciones en todos los idiomas del estudio.</div>
+    </div>
+    <div class="error-card">
+      <div class="error-title">4. Baterías de Preguntas</div>
+      <div class="error-desc">En el <strong style="color:var(--gold)">Módulo de Alimentación</strong>, los ítems en <strong>negrita</strong> requieren lectura completa de la pregunta por el encuestador.</div>
+    </div>
+    <div class="error-card">
+      <div class="error-title">5. Variables LANGUAGE</div>
+      <div class="error-desc"><strong style="color:rgba(255,255,255,.9);">Un solo idioma:</strong> NO deben aparecer — codificar y esconder.<br><strong style="color:rgba(255,255,255,.9);">Múltiples idiomas</strong> (Paraguay/Belice): SÍ deben aparecer.</div>
+    </div>
+    <div class="error-card">
+      <div class="error-title">6. Múltiples Preguntas en Pantalla</div>
+      <div class="error-desc">Verificar que el formato es legible y que los saltos lógicos funcionan correctamente cuando hay varias preguntas en una sola pantalla.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Visualización — Ejemplos de Errores en Dispositivo</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem;margin-top:.75rem;">
+      <div style="background:#1a2540;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;">
+        <div style="background:#0f1a30;padding:.45rem .75rem;font-size:.67rem;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.07);">Error 1 — Texto sin traducir</div>
+        <div style="padding:.85rem;">
+          <div style="font-size:.68rem;color:#ff8a95;background:rgba(220,53,69,.15);border:1px solid rgba(220,53,69,.2);border-radius:5px;padding:.35rem .55rem;margin-bottom:.55rem;">⚠ Pregunta en inglés</div>
+          <div style="font-size:.74rem;color:rgba(255,255,255,.5);margin-bottom:.3rem;font-style:italic;">[WP154] Are you satisfied with your city or area?</div>
+          <div style="font-size:.72rem;color:var(--muted);">□ Yes &nbsp;□ No &nbsp;□ DK</div>
+          <div style="font-size:.66rem;color:#ff8a95;margin-top:.5rem;">→ Debe aparecer en idioma local</div>
+        </div>
+      </div>
+      <div style="background:#1a2540;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;">
+        <div style="background:#0f1a30;padding:.45rem .75rem;font-size:.67rem;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.07);">Error 2 — HTML sin renderizar</div>
+        <div style="padding:.85rem;">
+          <div style="font-size:.68rem;color:#ff8a95;background:rgba(220,53,69,.15);border:1px solid rgba(220,53,69,.2);border-radius:5px;padding:.35rem .55rem;margin-bottom:.55rem;">⚠ Formato incorrecto</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.7);margin-bottom:.3rem;">¿Está satisfecho?</div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,.4);font-family:monospace;">&lt;b&gt;Instrucción:&lt;/b&gt; Leer opciones</div>
+          <div style="font-size:.66rem;color:#ff8a95;margin-top:.5rem;">→ Etiqueta HTML visible</div>
+        </div>
+      </div>
+      <div style="background:#1a2540;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;">
+        <div style="background:#0f1a30;padding:.45rem .75rem;font-size:.67rem;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.07);">Error 4 — Batería negrita</div>
+        <div style="padding:.85rem;">
+          <div style="font-size:.68rem;color:var(--gold);background:rgba(242,201,76,.12);border:1px solid rgba(242,201,76,.2);border-radius:5px;padding:.35rem .55rem;margin-bottom:.55rem;">ℹ Verificar negritas</div>
+          <div style="font-size:.73rem;color:rgba(255,255,255,.85);margin-bottom:.25rem;"><strong>¿Tuvo suficiente dinero para comida?</strong></div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.55);">¿Tuvo acceso a agua limpia?</div>
+          <div style="font-size:.66rem;color:var(--gold);margin-top:.5rem;">→ En negrita = leer pregunta completa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUESTRA -->
+<section id="muestra" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 07</div>
+    <h1 class="section-title">Proceso de Muestra</h1>
+    <p class="section-sub">Generación, revisión, aprobación y solicitud de reemplazos.</p>
+  </div>
+  <div class="card-title" style="margin-bottom:.65rem;">Proceso de Generación – Revisión – Aprobación</div>
+  <div class="flow-wrap">
+    <div class="flow-box hl">Diseño y Creación de la Muestra</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">Revisión de Cada Punto</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">Identificación con Coordinador</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">Muestra + Location File</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box hl">Campo</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">Reemplazos Durante Campo</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">Muestra Final</div>
+  </div>
+  <div class="grid-2" style="gap:1rem;margin-bottom:1.25rem;">
+    <div class="card">
+      <div class="card-title">Revisión Antes de Campo</div>
+      <div class="phase-items" style="margin-top:.25rem;">
+        <div class="phase-item">Accesibilidad de cada PSU/SSU</div>
+        <div class="phase-item">Restricción de acceso: permanente o temporal</div>
+        <div class="phase-item">Restricción de zona completa o solo una sección</div>
+        <div class="phase-item">El punto original estará incluido en la muestra final</div>
+        <div class="phase-item">Verificar coordenadas: orden correcto y zona correspondiente</div>
+        <div class="phase-item">Si no están correctas, incluir en la columna correspondiente</div>
+        <div class="phase-item">Nota: la zona seleccionada es la prioridad</div>
+        <div class="phase-item">Revisión detallada del Location File</div>
+        <div class="phase-item warn">NUNCA hacer cambios directamente en el documento</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Solicitud de Reemplazos Durante Campo</div>
+      <div class="phase-items" style="margin-top:.25rem;">
+        <div class="phase-item">Incluir pestaña (Tab) con formato solicitado</div>
+        <div class="phase-item">Identificar: PSU, razón, impacto (SSU/PSU/Distrito/Municipio)</div>
+        <div class="phase-item">Indicar si se completaron entrevistas y cuántas</div>
+        <div class="phase-item">Asegurar zona comparable con la original</div>
+        <div class="phase-item">Incluir coordenadas del reemplazo/complemento</div>
+        <div class="phase-item">Todo PSU/SSU con al menos una encuesta debe incluir información geográfica completa</div>
+        <div class="phase-item">Tiempo de respuesta: normalmente <strong style="color:var(--accent)">48 horas</strong> desde la solicitud</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-title" style="margin-bottom:.65rem;">Formato de Solicitud de Reemplazos/Complementos</div>
+  <div class="format-table">
+    <div class="format-header">Tab: Solicitud de Reemplazo (incluir en el archivo de muestra)</div>
+    <div class="fmt-row">
+      <div class="fmt-th">PSU ID</div>
+      <div class="fmt-th">Razón de Solicitud</div>
+      <div class="fmt-th">Impacto</div>
+      <div class="fmt-th">Entrevistas</div>
+      <div class="fmt-th">Coordenadas (Lat, Lon)</div>
+      <div class="fmt-th">Estado</div>
+    </div>
+    <div class="fmt-row">
+      <div class="fmt-td">PSU_001</div>
+      <div class="fmt-td">Zona inaccesible — restricción permanente de seguridad</div>
+      <div class="fmt-td">PSU completo</div>
+      <div class="fmt-td">0</div>
+      <div class="fmt-td ex">Lat/lon del reemplazo</div>
+      <div class="fmt-td"><span class="badge badge-warn">Pendiente</span></div>
+    </div>
+    <div class="fmt-row">
+      <div class="fmt-td">PSU_014</div>
+      <div class="fmt-td">Inundación — acceso temporal bloqueado</div>
+      <div class="fmt-td">SSU parcial</div>
+      <div class="fmt-td">3</div>
+      <div class="fmt-td ex">Lat/lon del reemplazo</div>
+      <div class="fmt-td"><span class="badge badge-ok">Aprobado</span></div>
+    </div>
+  </div>
+  <div class="banner">
+    <div class="banner-text">¡Reemplazos son excepciones… NO son la norma!</div>
+  </div>
+</section>
+
+<!-- TÉCNICOS -->
+<section id="tecnicos" class="section">
+  <div class="section-header">
+    <div class="section-tag">Módulo 08</div>
+    <h1 class="section-title">Aspectos Técnicos</h1>
+    <p class="section-sub">Requisitos de dispositivos y versiones de la app STG.</p>
+  </div>
+  <div class="alert">
+    <div class="alert-icon">⚠️</div>
+    <div>Versiones no actualizadas de STG o del cuestionario generan encuestas con casos faltantes. A partir de 2025, todas las instalaciones serán desde Google Play. Si hay dos versiones de STG (Gallup APK + Google Play) en un mismo dispositivo, pueden generarse conflictos — verificar antes de campo.</div>
+  </div>
+  <table style="margin-top:1.25rem;border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;">
+    <thead><tr><th>Sistema / Versión</th><th>Estado</th><th>Instalación</th><th>Notas</th></tr></thead>
+    <tbody>
+      <tr><td>iOS (cualquier versión)</td><td><span class="badge badge-err">No Permitido</span></td><td>—</td><td>Solo dispositivos Android</td></tr>
+      <tr><td>Android 6 o anterior</td><td><span class="badge badge-err">No Permitido</span></td><td>—</td><td>Versión demasiado antigua</td></tr>
+      <tr><td>Android 7 – 13</td><td><span class="badge badge-ok">Permitido</span></td><td>Gallup APK</td><td>Versión actual: 603</td></tr>
+      <tr><td>Android 14+</td><td><span class="badge badge-warn">Solo Google Play</span></td><td>Google Play Store</td><td>APK no compatible</td></tr>
+      <tr><td>STG App v603 (actual)</td><td><span class="badge badge-ok">Requerido</span></td><td>APK o Google Play</td><td>Todos los dispositivos deben actualizarse</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="margin-top:1.25rem;">
+    <div class="card-title">URL del APK (Android 7–13)</div>
+    <div style="font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.7;">
+      <code style="background:rgba(255,255,255,.07);padding:.15rem .45rem;border-radius:4px;font-size:.78rem;color:var(--teal);word-break:break-all;">https://gallup.dooblo.net/ws/android/stg_1.32.593.8.apk</code>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist" class="section">
+  <div class="section-header">
+    <div class="section-tag">Herramienta</div>
+    <h1 class="section-title">Checklist de Verificación</h1>
+    <p class="section-sub">Marque cada ítem al completarlo.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
+    <div class="stat-card"><div class="stat-value" id="done-count">0</div><div class="stat-label">Completados</div></div>
+    <div class="stat-card" style="background:rgba(42,157,143,.08);border-color:rgba(42,157,143,.2);"><div class="stat-value" id="pct-count" style="color:var(--teal)">0%</div><div class="stat-label">Progreso</div></div>
+    <div class="stat-card"><div class="stat-value" id="total-count">0</div><div class="stat-label">Total ítems</div></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:1.5rem;">
+    <div>
+      <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid rgba(42,157,143,.2);">Previo a Campo</div>
+      <div class="checklist">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Archivo de Muestra y Location File revisado (LAT/LON correctos)</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Dispositivos configurados y actualizados (STG v603 o superior)</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Solo dispositivos Android (7–13: APK; 14+: Google Play). Sin iOS ni doble versión.</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Presentation Check completado en todos los idiomas locales</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Revisión con múltiples personas y en Emulator + dispositivos físicos</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Observaciones reportadas con formato "Questionnaire Feedback STG_COUNTRY"</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Tareas asignadas correctamente en STG y estudio puesto en Producción</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Credenciales PM, Supervisor y Encuestador confirmadas</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Entrenamiento a encuestadores completado</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text"><strong>Confirmación FINAL enviada a Gallup</strong> — cuestionario correcto antes del Piloto</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid rgba(232,146,58,.2);">Durante Campo</div>
+      <div class="checklist">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Monitoreo de alertas en Consola de Operaciones</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Revisión diaria del Dashboard de métricas en STG</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Auditoría de audios realizada</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Data exportada de STG revisada (¿hacen sentido los resultados?)</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Supervisión de campo y encuestas QC completadas</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Encuestas aprobadas dentro del plazo establecido</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Solicitudes de reemplazo enviadas con formato correcto (si aplica)</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:#9b8fcb;font-weight:600;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid rgba(138,108,200,.2);">Después de Campo</div>
+      <div class="checklist">
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Change Request Form completado y enviado</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Variables bloqueadas en STG verificadas</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Codificación de variables _REV completada</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Final Sample File enviado (máx. 3 días tras cierre)</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Vetting Notes completadas</div></div>
+        <div class="check-item" onclick="toggle(this)"><div class="check-box"></div><div class="check-text">Country Registration Form enviado</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1.5rem;text-align:right;">
+    <button onclick="resetAll()" style="background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.78rem;padding:.45rem 1.1rem;border-radius:2rem;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.3)'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)'">Reiniciar checklist</button>
+  </div>
+</section>
+
+<!-- PREGUNTAS Q&A -->
+<section id="preguntas" class="section">
+  <div class="section-header">
+    <div class="section-tag">¿Alguna Pregunta?</div>
+    <h1 class="section-title">Preguntas y Respuestas</h1>
+    <p class="section-sub">Escribe tu pregunta sobre metodología, cuestionario, muestra, STG o cualquier otro tema de la sesión. Las respuestas se agregan directamente aquí.</p>
+  </div>
+
+  <div class="qa-input-wrap">
+    <div class="qa-label">Nueva Pregunta</div>
+    <div class="qa-name-row">
+      <input class="qa-input" id="qa-name" placeholder="Tu nombre (opcional)" />
+      <select class="qa-select" id="qa-topic">
+        <option value="General">Tema: General</option>
+        <option value="Metodología">Metodología</option>
+        <option value="Cuestionario">Cuestionario / Presentation Check</option>
+        <option value="Muestra">Muestra / Reemplazos</option>
+        <option value="STG / Técnico">STG / Técnico</option>
+        <option value="Control de Calidad">Control de Calidad</option>
+        <option value="Mejores Prácticas">Mejores Prácticas</option>
+      </select>
+    </div>
+    <div class="qa-row">
+      <textarea class="qa-textarea" id="qa-text" placeholder="Escribe tu pregunta aquí..."></textarea>
+    </div>
+    <button class="qa-submit" onclick="submitQuestion()">➕ Enviar Pregunta</button>
+  </div>
+
+  <div class="qa-tabs">
+    <button class="qa-tab active" onclick="filterQ('all',this)">Todas</button>
+    <button class="qa-tab" onclick="filterQ('open',this)">Sin Responder</button>
+    <button class="qa-tab" onclick="filterQ('answered',this)">Respondidas</button>
+  </div>
+
+  <div class="q-list" id="q-list">
+    <div class="q-card answered" data-status="answered">
+      <div class="q-meta">
+        <span class="q-author">María L.</span>
+        <span class="q-topic">Cuestionario / Presentation Check</span>
+        <span class="q-status answered">Respondida</span>
+        <span class="q-time">Sesión actual</span>
+      </div>
+      <div class="q-text">¿Es obligatorio hacer el Presentation Check tanto en el Emulator como en el dispositivo físico, o solo en uno?</div>
+      <div class="q-answer">
+        <div class="q-answer-label">Respuesta</div>
+        Es obligatorio en ambos. El Emulator permite revisar la lógica y saltos rápidamente, pero los dispositivos físicos pueden presentar diferencias en presentación visual, tamaño de pantalla y comportamiento del teclado. La revisión en dispositivos es indispensable antes de salir a campo.
+      </div>
+    </div>
+    <div class="q-card" data-status="open">
+      <div class="q-meta">
+        <span class="q-author">Carlos R.</span>
+        <span class="q-topic">Muestra / Reemplazos</span>
+        <span class="q-status open">Sin Responder</span>
+        <span class="q-time">Sesión actual</span>
+      </div>
+      <div class="q-text">¿Qué sucede si un PSU tiene acceso restringido solo en ciertas horas del día? ¿Se considera acceso permanente o temporal?</div>
+      <div class="q-actions">
+        <button class="q-btn answer-btn" onclick="toggleAnswer(this)">Responder</button>
+        <button class="q-btn upvote" onclick="upvote(this)">👍 0</button>
+      </div>
+      <div class="answer-form">
+        <textarea class="qa-textarea" placeholder="Escribe la respuesta..."></textarea>
+        <div style="display:flex;gap:.5rem;margin-top:.5rem;">
+          <button class="qa-submit" style="padding:.5rem 1rem;font-size:.8rem;" onclick="postAnswer(this)">Guardar</button>
+          <button class="q-btn" style="padding:.5rem .9rem;" onclick="cancelAnswer(this)">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="empty-state" class="empty-state" style="display:none;">
+    <div class="empty-icon">💬</div>
+    No hay preguntas en esta categoría aún.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Gallup World Poll 2026 · LATAM · Sesiones de Repaso – Parte 2</span>
+  <span>Presentation Check &amp; Metodología</span>
+</footer>
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    if (id === 'checklist') updateChecklist();
+  }
+
+  // CHECKLIST
+  function toggle(el) { el.classList.toggle('done'); updateChecklist(); }
+  function updateChecklist() {
+    const items = document.querySelectorAll('.check-item');
+    const done  = document.querySelectorAll('.check-item.done').length;
+    const total = items.length;
+    document.getElementById('done-count').textContent  = done;
+    document.getElementById('total-count').textContent = total;
+    document.getElementById('pct-count').textContent   = total ? Math.round(done/total*100)+'%' : '0%';
+  }
+  function resetAll() {
+    document.querySelectorAll('.check-item').forEach(el => el.classList.remove('done'));
+    updateChecklist();
+  }
+
+  // Q&A
+  let currentFilter = 'all';
+
+  function submitQuestion() {
+    const name  = document.getElementById('qa-name').value.trim() || 'Anónimo';
+    const topic = document.getElementById('qa-topic').value;
+    const text  = document.getElementById('qa-text').value.trim();
+    if (!text) { document.getElementById('qa-text').style.borderColor='rgba(232,146,58,.6)'; return; }
+    document.getElementById('qa-text').style.borderColor='';
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.dataset.status = 'open';
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-author">${esc(name)}</span>
+        <span class="q-topic">${esc(topic)}</span>
+        <span class="q-status open">Sin Responder</span>
+        <span class="q-time">Ahora</span>
+      </div>
+      <div class="q-text">${esc(text)}</div>
+      <div class="q-actions">
+        <button class="q-btn answer-btn" onclick="toggleAnswer(this)">Responder</button>
+        <button class="q-btn upvote" onclick="upvote(this)">👍 0</button>
+      </div>
+      <div class="answer-form">
+        <textarea class="qa-textarea" placeholder="Escribe la respuesta..."></textarea>
+        <div style="display:flex;gap:.5rem;margin-top:.5rem;">
+          <button class="qa-submit" style="padding:.5rem 1rem;font-size:.8rem;" onclick="postAnswer(this)">Guardar</button>
+          <button class="q-btn" style="padding:.5rem .9rem;" onclick="cancelAnswer(this)">Cancelar</button>
+        </div>
+      </div>`;
+    document.getElementById('q-list').prepend(card);
+    document.getElementById('qa-name').value = '';
+    document.getElementById('qa-text').value = '';
+    document.getElementById('qa-topic').selectedIndex = 0;
+    applyFilter(currentFilter);
+  }
+
+  function toggleAnswer(btn) {
+    const form = btn.closest('.q-card').querySelector('.answer-form');
+    form.classList.toggle('open');
+  }
+
+  function cancelAnswer(btn) {
+    btn.closest('.answer-form').classList.remove('open');
+  }
+
+  function postAnswer(btn) {
+    const form     = btn.closest('.answer-form');
+    const card     = btn.closest('.q-card');
+    const textarea = form.querySelector('textarea');
+    const txt      = textarea.value.trim();
+    if (!txt) return;
+    card.classList.add('answered');
+    card.dataset.status = 'answered';
+    card.querySelector('.q-status').className = 'q-status answered';
+    card.querySelector('.q-status').textContent = 'Respondida';
+    const actions = card.querySelector('.q-actions');
+    if (actions) actions.remove();
+    form.remove();
+    const ans = document.createElement('div');
+    ans.className = 'q-answer';
+    ans.innerHTML = `<div class="q-answer-label">Respuesta</div>${esc(txt)}`;
+    card.appendChild(ans);
+    applyFilter(currentFilter);
+  }
+
+  function upvote(btn) {
+    const n = parseInt(btn.textContent.replace('👍 ','')) || 0;
+    btn.textContent = '👍 ' + (n + 1);
+  }
+
+  function filterQ(type, tab) {
+    currentFilter = type;
+    document.querySelectorAll('.qa-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    applyFilter(type);
+  }
+
+  function applyFilter(type) {
+    const cards = document.querySelectorAll('.q-card');
+    let visible = 0;
+    cards.forEach(c => {
+      const show = type === 'all' || c.dataset.status === type;
+      c.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.getElementById('empty-state').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  function esc(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  updateChecklist();
+</script>
+</body>
+</html>
